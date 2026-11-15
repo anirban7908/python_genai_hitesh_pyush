@@ -45,7 +45,7 @@ chats.append(types.Content(role="user", parts=[types.Part.from_text(text=user_qu
 
 while True:
     response = client.models.generate_content(
-        model="gemini-3.5-flash-lite", 
+        model="gemini-3.5-flash-lite",
         contents=chats,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
@@ -60,7 +60,6 @@ while True:
     chats.append(
         types.Content(role="model", parts=[types.Part.from_text(text=raw_result)])
     )
-
     parsed_result = CoTResponse.model_validate_json(raw_result)
 
     if parsed_result.step == "START":
@@ -74,6 +73,13 @@ while True:
                 ],
             )
         )
+        print('raw_result => ',raw_result)
+        print("\n")
+        print('parsed_result => ' ,parsed_result)
+        print("\n")
+        print('chats => ',chats)
+        print("\n")
+        # exit()
         continue
 
     elif parsed_result.step == "PLAN":
@@ -89,10 +95,22 @@ while True:
                 ],
             )
         )
+        print('raw_result => ',raw_result)
+        print("\n")
+        print('parsed_result => ' ,parsed_result)
+        print("\n")
+        print('chats => ',chats)
+        print("\n")
+        
         continue
 
     elif parsed_result.step == "OUTPUT":
         print("🤖", parsed_result.content)
+        print('raw_result => ',raw_result)
+        print("\n")
+        print('parsed_result => ' ,parsed_result)
+        print("\n")
+        print('chats => ',chats)
         break
 
 print("\n\n\n")
