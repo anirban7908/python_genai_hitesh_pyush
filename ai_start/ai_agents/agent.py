@@ -143,11 +143,6 @@ def main(system_prompt):
                     ],
                 )
             )
-            # print("parsed_result => ", parsed_result)
-            # print("\n")
-            # # print("chats => ", chats)
-            # print("\n")
-            # exit()
             continue
         elif parsed_result.step == "TOOL" or parsed_result.tool:
             tool_to_call = parsed_result.tool
@@ -176,7 +171,6 @@ def main(system_prompt):
             continue
         elif parsed_result.step == "PLAN":
             print("🧠", parsed_result.content)
-            # 2. FIX: Append a user prompt so the next loop run ends with a user turn
             chats.append(
                 types.Content(
                     role="user",
@@ -187,20 +181,9 @@ def main(system_prompt):
                     ],
                 )
             )
-            # print("parsed_response => ", parsed_response)
-            # print("\n")
-            # print("parsed_result => ", parsed_result)
-            # print("\n")
-            # print("chats => ", chats)
-
             continue
         elif parsed_result.step == "OUTPUT":
             print("🤖", parsed_result.content)
-            # print("parsed_response => ", parsed_response)
-
-            # print("parsed_result => ", parsed_result)
-            # print("\n")
-            # print("chats => ", chats)
             break
         else:
             print(f"⚠️ Unexpected step: {parsed_result.step}")
